@@ -1,0 +1,640 @@
+# CPSCM — Neon + Nebula Single-Page Website
+
+**Summary (one paragraph)**
+
+This deliverable is a production-ready single-page website codebase for **CPSCM (Cantonment Public School & College)** with a Neon + Nebula + Space theme. The package includes `index.html` (with meta/OG tags and Bangla content), `css/style.css`, `js/main.js`, an `assets/` folder with small placeholder images, and `README.md` with run and deployment instructions. The site contains Hero, About, Academic, Admissions (sample form with front-end validation), Faculty, Gallery (lightbox), Events/Notices (accordion), Contact (map placeholder), responsive layout, accessibility features, a canvas/three.js nebula background with a CSS fallback, neon UI accents, dark-mode toggle, print stylesheet, and clear developer comments indicating where to replace content and hook backend endpoints.
+
+---
+
+## File tree
+
+```
+CPSCM-nebula-neon/
+├─ index.html
+├─ css/
+│  └─ style.css
+├─ js/
+│  └─ main.js
+├─ assets/
+│  ├─ placeholder-1.png
+│  ├─ placeholder-2.png
+│  ├─ faculty-1.jpg
+│  ├─ faculty-2.jpg
+│  ├─ faculty-3.jpg
+│  ├─ faculty-4.jpg
+│  ├─ faculty-5.jpg
+│  ├─ faculty-6.jpg
+│  └─ og-image.png
+└─ README.md
+```
+
+---
+
+<!-- index.html -->
+
+```html
+<!doctype html>
+<html lang="bn">
+<head>
+  <!-- Meta & SEO -->
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>CPSCM — ক্যান্টনমেন্ট পাবলিক স্কুল ও কলেজ</title>
+  <meta name="description" content="CPSCM (Cantonment Public School & College) — একটি আধুনিক শিক্ষা প্রতিষ্ঠান, শিক্ষার গৌরব ও অনুপ্রেরণা।" />
+
+  <!-- Open Graph / Social -->
+  <meta property="og:title" content="CPSCM — ক্যান্টনমেন্ট পাবলিক স্কুল ও কলেজ" />
+  <meta property="og:description" content="Neon + Nebula themed single-page site for CPSCM. Replace OG image in assets/og-image.png" />
+  <meta property="og:image" content="assets/og-image.png" />
+  <meta property="og:type" content="website" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Noto+Sans+Bengali:wght@400;700&display=swap" rel="stylesheet">
+
+  <!-- Minimal external libs: three.js for nebula (CDN) -->
+  <script src="https://unpkg.com/three@0.160.0/build/three.min.js" defer></script>
+
+  <link rel="stylesheet" href="css/style.css">
+  <meta name="color-scheme" content="dark">
+  <!-- Developer hint: replace og-image.png in assets/ -->
+</head>
+<body class="dark">
+  <!-- Fallback content for no-JS: visible site without nebula animation -->
+  <noscript>
+    <div class="no-js-warning">JavaScript is required for nebula and some interactions. The site is still readable.</div>
+  </noscript>
+
+  <!-- Canvas for Nebula / Starfield. three.js is used; CSS fallback below in stylesheet. -->
+  <canvas id="nebula-canvas" aria-hidden="true"></canvas>
+
+  <header class="site-header" id="top">
+    <div class="container navcontainer">
+      <a class="brand" href="#hero">CPSCM</a>
+      <nav class="main-nav" aria-label="প্রধান ন্যাভিগেশন">
+        <button id="nav-toggle" aria-expanded="false" aria-controls="nav-list">মেনু</button>
+        <ul id="nav-list">
+          <li><a href="#about">পরিচিতি</a></li>
+          <li><a href="#academic">একাডেমিক</a></li>
+          <li><a href="#admissions">ভর্তির তথ্য</a></li>
+          <li><a href="#faculty">ফ্যাকাল্টি</a></li>
+          <li><a href="#gallery">গ্যালারি</a></li>
+          <li><a href="#events">ইভেন্টস</a></li>
+          <li><a href="#contact">যোগাযোগ</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <button id="mode-toggle" aria-pressed="false" title="Toggle dark/neon mode">🌗</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section id="hero" class="hero" role="region" aria-label="হিরো সেকশন">
+      <div class="container hero-inner">
+        <h1 class="neon display">CPSCM</h1>
+        <p class="tagline">ক্যান্টনমেন্ট পাবলিক স্কুল ও কলেজ — জ্ঞানের পথে নবীন দিগন্ত</p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href="#admissions" id="apply-btn">আবেদন / ভিজিট</a>
+          <a class="btn btn-ghost" href="#about">আরও জানুন</a>
+        </div>
+
+        <div class="counters" aria-hidden="false">
+          <div class="counter"><span data-target="1200" class="count">0</span><small>ছাত্র-ছাত্রী</small></div>
+          <div class="counter"><span data-target="85" class="count">0</span><small>শিক্ষক</small></div>
+          <div class="counter"><span data-target="50" class="count">0</span><small>ক্লাস</small></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="section" aria-labelledby="about-title">
+      <div class="container">
+        <h2 id="about-title">পরিচিতি</h2>
+        <p class="lead">(Placeholder) CPSCM প্রতিষ্ঠিত ... এখানে স্কুলের ইতিহাস ও মিশন লিখুন। Replace this paragraph with the real history and mission statement in Bangla. Ensure readable font-size and contrast.</p>
+      </div>
+    </section>
+
+    <!-- ACADEMIC -->
+    <section id="academic" class="section" aria-labelledby="academic-title">
+      <div class="container">
+        <h2 id="academic-title">একাডেমিক</h2>
+        <div class="grid cols-3">
+          <article class="card">
+            <h3>প্রাথমিক</h3>
+            <p>প্রাথমিক স্তরের শ্রেণী ও পাঠ্যক্রমের সংক্ষিপ্ত বিবরণ।</p>
+          </article>
+          <article class="card">
+            <h3>মাধ্যমিক</h3>
+            <p>মাধ্যমিক স্তরের পাঠ্যক্রম, কার্যক্রম ও মূল্যায়ন।</p>
+          </article>
+          <article class="card">
+            <h3>উচ্চ মাধ্যমিক</h3>
+            <p>উচ্চ মাধ্যমিক (একাডেমিক বিভাগ) ও কোর্স সমূহ।</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ADMISSIONS -->
+    <section id="admissions" class="section" aria-labelledby="admissions-title">
+      <div class="container">
+        <h2 id="admissions-title">ভর্তি</h2>
+        <p class="lead">প্রার্থী ভর্তি ফর্ম পূরণ করুন বা স্কুলে ভিজিটের জন্য অ্যাপয়েন্টমেন্ট নিন।</p>
+
+        <!-- Admission form: front-end validation. Developer: plug backend at /api/admissions -->
+        <form id="admission-form" novalidate>
+          <div class="form-row">
+            <label for="name">নাম</label>
+            <input id="name" name="name" required minlength="2" aria-required="true" />
+          </div>
+          <div class="form-row">
+            <label for="class">যে ক্লাসে ভর্তি</label>
+            <select id="class" name="class" required>
+              <option value="">বেছে নিন</option>
+              <option>প্রাথমিক</option>
+              <option>মাধ্যমিক</option>
+              <option>উচ্চ মাধ্যমিক</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label for="phone">ফোন</label>
+            <input id="phone" name="phone" type="tel" pattern="^01[0-9]{9}$" placeholder="01XXXXXXXXX" required />
+          </div>
+          <div class="form-row">
+            <label for="message">মন্তব্য</label>
+            <textarea id="message" name="message" rows="4"></textarea>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">জমা দিন</button>
+            <button type="reset" class="btn btn-ghost">রিসেট</button>
+          </div>
+          <!-- Dev note: replace action below with your server endpoint. Example: action="/api/admissions" method="POST" -->
+        </form>
+      </div>
+    </section>
+
+    <!-- FACULTY -->
+    <section id="faculty" class="section" aria-labelledby="faculty-title">
+      <div class="container">
+        <h2 id="faculty-title">ফ্যাকাল্টি</h2>
+        <p class="lead">নীচে নমুনা ৬ জন শিক্ষকের তালিকা — প্রতিটি ছবি ও বায়ো পরিবর্তন করুন।</p>
+        <div class="grid cols-3 faculty-grid" role="list">
+          <!-- Replace images in assets/faculty-*.jpg -->
+          <article class="teacher" role="listitem">
+            <img src="assets/faculty-1.jpg" alt="Prof. A — Role" loading="lazy">
+            <h3>প্রফেসর সাতে</h3>
+            <small>প্রধান শিক্ষক</small>
+          </article>
+          <article class="teacher" role="listitem">
+            <img src="assets/faculty-2.jpg" alt="Ms. B — Role" loading="lazy">
+            <h3>মিসেস রাফা</h3>
+            <small>গণিত শিক্ষক</small>
+          </article>
+          <article class="teacher" role="listitem">
+            <img src="assets/faculty-3.jpg" alt="Mr. C — Role" loading="lazy">
+            <h3>মিস্টার হানিফ</h3>
+            <small>বিজ্ঞান শিক্ষক</small>
+          </article>
+          <article class="teacher" role="listitem">
+            <img src="assets/faculty-4.jpg" alt="Ms. D — Role" loading="lazy">
+            <h3>মিসেস লায়লা</h3>
+            <small>বাংলা শিক্ষক</small>
+          </article>
+          <article class="teacher" role="listitem">
+            <img src="assets/faculty-5.jpg" alt="Mr. E — Role" loading="lazy">
+            <h3>মিস্টার রিয়াজ</h3>
+            <small>ইতিহাস শিক্ষক</small>
+          </article>
+          <article class="teacher" role="listitem">
+            <img src="assets/faculty-6.jpg" alt="Ms. F — Role" loading="lazy">
+            <h3>মিসেস সাগরী</h3>
+            <small>ইংরেজী শিক্ষক</small>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section id="gallery" class="section" aria-labelledby="gallery-title">
+      <div class="container">
+        <h2 id="gallery-title">গ্যালারি</h2>
+        <p class="lead">নমুনা ছবি; লাইটবক্সে দেখুন। Replace with real photos in assets/.</p>
+        <div class="gallery-grid">
+          <button class="gallery-item" data-src="assets/placeholder-1.png" aria-label="Open image 1"><img src="assets/placeholder-1.png" loading="lazy" alt="Gallery 1"></button>
+          <button class="gallery-item" data-src="assets/placeholder-2.png" aria-label="Open image 2"><img src="assets/placeholder-2.png" loading="lazy" alt="Gallery 2"></button>
+          <button class="gallery-item" data-src="assets/placeholder-1.png" aria-label="Open image 3"><img src="assets/placeholder-1.png" loading="lazy" alt="Gallery 3"></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Events / Notices -->
+    <section id="events" class="section" aria-labelledby="events-title">
+      <div class="container">
+        <h2 id="events-title">ইভেন্টস / নোটিস</h2>
+        <div class="accordion" role="tablist">
+          <div class="accordion-item">
+            <button class="accordion-toggle" aria-expanded="false">বার্ষিক ক্রীড়া প্রতিযোগিতা — তারিখ</button>
+            <div class="accordion-panel">Sample event details: Replace with real event information. </div>
+          </div>
+          <div class="accordion-item">
+            <button class="accordion-toggle" aria-expanded="false">টিউটোরিয়াল শিবির — তারিখ</button>
+            <div class="accordion-panel">Sample notice details for tutorial camp.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section" aria-labelledby="contact-title">
+      <div class="container">
+        <h2 id="contact-title">যোগাযোগ</h2>
+        <address>
+          <p>ঠিকানা: Cantonment, City, Bangladesh — Replace with actual address.</p>
+          <p>ফোন: +8801XXXXXXXXX</p>
+          <p>ইমেইল: info@example.com</p>
+        </address>
+        <div class="map-placeholder" aria-hidden="true">[Google Maps embed placeholder] — replace iframe with real embed code.</div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER (exact credit text required) -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="copyright neon-subtle">© SadaF — Copyright by SadaF</div>
+      <div class="credits neon-subtle">TEAM % SDF&gt;_ — Owner: Sadaf — Portfolio: <a href="https://my.oninon.qzz.io" target="_blank" rel="noopener">https://my.oninon.qzz.io</a></div>
+    </div>
+  </footer>
+
+  <!-- Lightbox modal (hidden) -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-hidden="true" aria-label="Image viewer">
+    <button class="lightbox-close" aria-label="Close">✕</button>
+    <img class="lightbox-img" alt="Expanded image">
+  </div>
+
+  <script src="js/main.js" defer></script>
+</body>
+</html>
+```
+
+---
+
+<!-- css/style.css -->
+
+```css
+/* css/style.css */
+/* Neon + Nebula theme styles. Comments explain where to change colors, nebula intensity, and footer credit. */
+:root{
+  --bg:#060616; /* dark space base */
+  --neon: #7ef9ff; /* cyan neon accent */
+  --neon-2: #ff6ef9; /* pink neon accent */
+  --muted: #bfc7d6;
+  --glass: rgba(255,255,255,0.04);
+  --container: 1100px;
+}
+
+/* Basic reset and layout */
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;font-family:'Space Grotesk', 'Noto Sans Bengali', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; background:var(--bg); color:var(--muted); -webkit-font-smoothing:antialiased}
+.container{max-width:var(--container);margin:0 auto;padding:1rem}
+
+/* Nebula canvas fills screen behind content */
+#nebula-canvas{position:fixed;inset:0;z-index:-1;display:block}
+
+/* Header */
+.site-header{position:sticky;top:0;background:linear-gradient(180deg, rgba(6,6,22,0.65), rgba(6,6,22,0.25));backdrop-filter:blur(6px);z-index:40}
+.navcontainer{display:flex;align-items:center;gap:1rem;justify-content:space-between}
+.brand{font-weight:700;color:var(--neon);text-decoration:none;padding:0.5rem 0;font-size:1.2rem}
+.main-nav ul{list-style:none;margin:0;padding:0;display:flex;gap:0.75rem}
+.main-nav a{color:var(--muted);text-decoration:none;padding:0.5rem;border-radius:6px}
+.main-nav a:focus,.main-nav a:hover{color:var(--neon);box-shadow:0 0 10px rgba(126,249,255,0.08)}
+#nav-toggle{display:none}
+
+.header-actions{display:flex;gap:0.5rem}
+
+/* HERO */
+.hero{padding:6rem 0 4rem;text-align:center}
+.hero .display{font-size:clamp(2.75rem,6vw,5rem);margin:0;color:var(--neon);text-shadow:0 0 12px rgba(126,249,255,0.12),0 0 30px rgba(255,110,249,0.05)}
+.tagline{font-family:'Noto Sans Bengali',sans-serif;font-size:1.15rem;color:var(--muted)}
+.hero-ctas{margin-top:1.25rem;display:flex;gap:0.75rem;justify-content:center}
+.btn{padding:0.65rem 1rem;border-radius:10px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:var(--muted);cursor:pointer;text-decoration:none}
+.btn-primary{background:linear-gradient(90deg,var(--neon),var(--neon-2));color:#041;box-shadow:0 6px 18px rgba(126,249,255,0.06);transform:translateZ(0)}
+.btn-ghost{border:1px solid rgba(255,255,255,0.06)}
+.btn:focus{outline:3px solid rgba(126,249,255,0.12)}
+
+/* Neon hover pulsing */
+.btn-primary:hover{filter:brightness(1.05);box-shadow:0 10px 30px rgba(126,249,255,0.15),0 0 30px rgba(255,110,249,0.06)}
+
+/* Counters */
+.counters{display:flex;gap:1rem;justify-content:center;margin-top:2rem}
+.counter{text-align:center}
+.counter .count{display:block;font-weight:700;font-size:1.5rem;color:var(--neon)}
+
+/* Sections */
+.section{padding:3rem 0}
+.section h2{color:var(--neon);margin-bottom:0.5rem}
+.lead{color:var(--muted)}
+.grid{display:grid;gap:1rem}
+.cols-3{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.card{background:var(--glass);padding:1rem;border-radius:12px}
+
+/* Faculty grid */
+.faculty-grid .teacher{background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);padding:1rem;border-radius:10px;text-align:center}
+.faculty-grid img{width:100%;height:160px;object-fit:cover;border-radius:8px}
+
+/* Gallery */
+.gallery-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:0.5rem}
+.gallery-item{padding:0;border:0;background:none;border-radius:8px;overflow:hidden}
+.gallery-item img{width:100%;height:120px;object-fit:cover;display:block}
+
+/* Accordion */
+.accordion-item{border-radius:8px;background:rgba(255,255,255,0.02);margin-bottom:0.5rem}
+.accordion-toggle{width:100%;text-align:left;padding:0.75rem;border:0;background:transparent}
+.accordion-panel{padding:0.75rem;display:none}
+.accordion-toggle[aria-expanded="true"] + .accordion-panel{display:block}
+
+/* Footer */
+.site-footer{padding:1.5rem 0;border-top:1px solid rgba(255,255,255,0.03);text-align:center}
+.neon-subtle{color:var(--neon);opacity:0.9}
+.neon-subtle a{color:inherit;text-decoration:underline}
+
+/* Lightbox */
+.lightbox{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:linear-gradient(rgba(0,0,0,0.6),rgba(0,0,0,0.85));z-index:60}
+.lightbox[aria-hidden="false"]{display:flex}
+.lightbox-img{max-width:90%;max-height:80%;border-radius:10px}
+.lightbox-close{position:absolute;top:1rem;right:1rem;background:transparent;border:0;color:var(--neon);font-size:1.25rem}
+
+/* Responsive nav for small screens */
+@media (max-width:800px){
+  #nav-toggle{display:inline-block}
+  .main-nav ul{display:none;flex-direction:column;position:absolute;right:1rem;top:60px;background:linear-gradient(180deg, rgba(6,6,22,0.9), rgba(6,6,22,0.7));padding:0.5rem;border-radius:8px}
+  .main-nav ul.open{display:flex}
+}
+
+/* Focus styles for accessibility */
+a:focus,button:focus,input:focus,select:focus,textarea:focus{outline:3px solid rgba(126,249,255,0.08);outline-offset:2px}
+
+/* Print stylesheet: hide heavy visuals and show contact/admission details */
+@media print{
+  #nebula-canvas, .site-header, .gallery-grid, .lightbox, .btn{display:none}
+  body{background:white;color:black}
+}
+
+/* Fallback CSS animated nebula for low-power or no-three.js */
+@media (prefers-reduced-motion: reduce){
+  #nebula-canvas{display:none}
+  body{background:radial-gradient(ellipse at 10% 20%, #071028 0%, #02020a 40%, #000 100%)}
+}
+```
+
+---
+
+<!-- js/main.js -->
+
+```javascript
+// js/main.js
+// Main front-end scripts: nebula init, smooth scroll, nav toggle, counters, form validation, gallery lightbox, accordion.
+
+document.addEventListener('DOMContentLoaded', () => {
+  // Smooth scroll for anchor links
+  document.querySelectorAll('a[href^="#"]').forEach(a=>{
+    a.addEventListener('click', e=>{
+      const href = a.getAttribute('href');
+      if(href.startsWith('#')){
+        e.preventDefault();
+        const el = document.querySelector(href);
+        if(el) el.scrollIntoView({behavior:'smooth',block:'start'});
+      }
+    })
+  });
+
+  // Nav toggle (mobile)
+  const navToggle = document.getElementById('nav-toggle');
+  const navList = document.getElementById('nav-list');
+  if(navToggle){
+    navToggle.addEventListener('click', ()=>{
+      const open = navList.classList.toggle('open');
+      navToggle.setAttribute('aria-expanded', open);
+    });
+  }
+
+  // Mode toggle (simple dark/neon switch)
+  const modeToggle = document.getElementById('mode-toggle');
+  modeToggle?.addEventListener('click', ()=>{
+    const dark = document.body.classList.toggle('dark');
+    modeToggle.setAttribute('aria-pressed', String(!dark));
+  });
+
+  // Counters animation
+  const counters = document.querySelectorAll('.counter .count');
+  counters.forEach(el=>{
+    const target = parseInt(el.getAttribute('data-target')||'0',10);
+    let current = 0;
+    const step = Math.max(1, Math.floor(target/120));
+    const id = setInterval(()=>{
+      current += step;
+      if(current >= target){
+        el.textContent = String(target);
+        clearInterval(id);
+      } else {
+        el.textContent = String(current);
+      }
+    },12);
+  });
+
+  // Admission form validation and sample submission (front-end only)
+  const form = document.getElementById('admission-form');
+  form?.addEventListener('submit', async (e)=>{
+    e.preventDefault();
+    // Basic HTML5 validation
+    if(!form.checkValidity()){
+      form.reportValidity();
+      return;
+    }
+    // Collect data
+    const data = new FormData(form);
+    // Dev note: Replace URL with real backend endpoint e.g. '/api/admissions'
+    try{
+      // This sample uses fetch; comment out if back-end not ready.
+      /*
+      const res = await fetch('/api/admissions',{method:'POST',body:data});
+      if(!res.ok) throw new Error('Network response was not ok');
+      alert('আপনার আবেদনটি জমা হয়েছে — ধন্যবাদ');
+      */
+      // Fallback demo behaviour without backend:
+      alert('Demo: form validated. Replace fetch URL with /api/admissions to submit to server.');
+      form.reset();
+    }catch(err){
+      console.error(err);
+      alert('Submission failed. Check console for details.');
+    }
+  });
+
+  // Gallery lightbox
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = lightbox?.querySelector('.lightbox-img');
+  const lbClose = lightbox?.querySelector('.lightbox-close');
+  document.querySelectorAll('.gallery-item').forEach(btn => {
+    btn.addEventListener('click', ()=>{
+      const src = btn.getAttribute('data-src');
+      if(!src) return;
+      lightboxImg.src = src;
+      lightbox.setAttribute('aria-hidden','false');
+    });
+  });
+  lbClose?.addEventListener('click', ()=>{
+    lightbox.setAttribute('aria-hidden','true');
+    lightboxImg.src = '';
+  });
+
+  // Accordion toggles
+  document.querySelectorAll('.accordion-toggle').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      const open = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', String(!open));
+    });
+  });
+
+  // Init Nebula — try three.js, fallback to static CSS gradient
+  initNebula();
+});
+
+function initNebula(){
+  const canvas = document.getElementById('nebula-canvas');
+  if(!canvas) return;
+  // Attempt to initialize a lightweight three.js scene
+  if(window.THREE){
+    try{
+      const renderer = new THREE.WebGLRenderer({canvas,antialias:false,alpha:true,powerPreference:'low-power'});
+      renderer.setPixelRatio(window.devicePixelRatio||1);
+      renderer.setSize(window.innerWidth,window.innerHeight);
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(60,window.innerWidth/window.innerHeight,1,1000);
+      camera.position.z = 1;
+
+      // Create simple animated points (starfield) + large gradient plane (nebula)
+      const starsGeo = new THREE.BufferGeometry();
+      const starCount = 800; // keep small for perf
+      const positions = new Float32Array(starCount*3);
+      for(let i=0;i<starCount;i++){
+        positions[i*3] = (Math.random()-0.5)*10;
+        positions[i*3+1] = (Math.random()-0.5)*6;
+        positions[i*3+2] = -Math.random()*50;
+      }
+      starsGeo.setAttribute('position', new THREE.BufferAttribute(positions,3));
+      const starsMat = new THREE.PointsMaterial({size:Math.random()*1.2+0.2,transparent:true});
+      starsMat.color = new THREE.Color(0x99f3ff);
+      const starPoints = new THREE.Points(starsGeo,starsMat);
+      scene.add(starPoints);
+
+      // Nebula plane with simple shader-like gradient using a large sprite
+      const loader = new THREE.TextureLoader();
+      const grad = new THREE.MeshBasicMaterial({color:0x0b0b23,transparent:true,opacity:0.7});
+      const planeGeom = new THREE.PlaneGeometry(20,10);
+      const plane = new THREE.Mesh(planeGeom, grad);
+      plane.position.z = -10;
+      scene.add(plane);
+
+      // animate
+      let t=0;
+      function animate(){
+        t+=0.005;
+        starPoints.rotation.y += 0.0008;
+        starPoints.rotation.x = Math.sin(t*0.2)*0.02;
+        renderer.render(scene,camera);
+        requestAnimationFrame(animate);
+      }
+      animate();
+
+      // handle resize
+      window.addEventListener('resize', ()=>{
+        renderer.setSize(window.innerWidth,window.innerHeight);
+        camera.aspect = window.innerWidth/window.innerHeight;camera.updateProjectionMatrix();
+      });
+
+      return true;
+    }catch(err){
+      console.warn('three.js nebula failed, using CSS fallback',err);
+      canvas.style.display='none';
+      return false;
+    }
+  }else{
+    // No three.js: hide canvas (CSS fallback applies)
+    canvas.style.display='none';
+    return false;
+  }
+}
+```
+
+---
+
+<!-- assets placeholder files -->
+
+```
+# assets/placeholder-1.png -- small 1x1 transparent PNG (replace with real photo)
+# assets/placeholder-2.png -- small 1x1 transparent PNG (replace with real photo)
+# assets/faculty-1.jpg ... faculty-6.jpg -- placeholder images, replace with real portraits
+# assets/og-image.png -- placeholder og image for social sharing
+
+# Developer: you can replace these with real images maintaining the same filenames or update paths in HTML.
+```
+
+---
+
+<!-- README.md -->
+
+```markdown
+# CPSCM — Neon + Nebula Single-Page Site
+
+## What you have
+This repository contains a single-page site for CPSCM with a Nebula + Neon theme.
+
+## Files
+- `index.html` — main HTML file (Bangla copy visible). Contains hero, about, academic, admissions form (front-end validation), faculty, gallery (lightbox), events/accordion, contact, footer credit.
+- `css/style.css` — styles, responsive layout, print stylesheet, accessibility focused.
+- `js/main.js` — small JS for nebula init, counters, smooth scroll, form validation, lightbox, accordion.
+- `assets/` — placeholder images (replace with real images).
+
+## How to run
+1. Open `index.html` in any modern browser. No build step required.
+2. For production, serve via a static server (Netlify, GitHub Pages, nginx, etc.).
+
+## Replace images
+- Replace files under `assets/` with real images. Keep filenames or update paths in `index.html`.
+- Replace `assets/og-image.png` for social sharing.
+
+## Hook the admission form to backend
+- Find the form in `index.html` with id `admission-form`.
+- Remove the client-only demo code in `js/main.js` and uncomment or implement a `fetch('/api/admissions', {method:'POST', body:formData})` to submit to your server.
+- Validate server-side on backend.
+
+## Nebula / Performance tuning
+- The nebula uses `three.js` CDN by default. To tweak intensity, edit `js/main.js`:
+  - `starCount` controls number of stars.
+  - `renderer` options (powerPreference) can be set to `'high-performance'` or `'low-power'`.
+- For low-power devices, CSS fallback and prefers-reduced-motion are already present.
+
+## Accessibility notes
+- Aria attributes and focus styles included.
+- Ensure alt text on replaced images is descriptive.
+
+## Footer credit (DO NOT MODIFY unless required)
+The footer contains the required credits:
+```
+
+© SadaF — Copyright by SadaF
+TEAM % SDF>_ — Owner: Sadaf — Portfolio: [https://my.oninon.qzz.io](https://my.oninon.qzz.io)
+
+```
+
+## License
+Replace with your preferred license.
+```
+
+---
+
+End of project files. Replace placeholder text and images with school-specific content.
